@@ -46,7 +46,6 @@ class CaregiverContainer extends React.Component {
             });
 
         })
-        getTreatment()
     }
 
 
