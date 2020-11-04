@@ -11,7 +11,8 @@ import { FormGroup, Input, Label} from 'reactstrap';
 class PersonForm extends React.Component {
 
     constructor(props) {
-        super(props);
+        //super(props);
+        super();
         this.toggleForm = this.toggleForm.bind(this);
         this.reloadHandler = this.props.reloadHandler;
 

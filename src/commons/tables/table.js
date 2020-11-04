@@ -7,7 +7,6 @@ import {Col, Row} from "react-bootstrap";
 class Table extends Component {
     constructor(props) {
         super(props);
-
         this.state = {
             data: props.data,
             columns: props.columns,
@@ -94,8 +93,16 @@ class Table extends Component {
                             getTrProps={this.getTRPropsType}
                             showPagination={true}
                             style={{
-                                height: '300px'
+                                height: '600px',
+                                cursor: 'pointer'
+                                
                             }}
+                            getTrProps={(state, rowInfo, column, instance) => ({
+                                onClick: e => (
+                                    (state.columns.length > 3)?
+                                    window.open("/edit_user/"+ rowInfo.original.id):
+                                        window.open("/edit_medication/"+ rowInfo.original.id) )
+                              })}
                         />
                     </Col>
                 </Row>

@@ -6,6 +6,8 @@ import PersonContainer from './person/person-container'
 
 import ErrorPage from './commons/errorhandling/error-page';
 import styles from './commons/styles/project-style.css';
+import Profile from './profile/profile';
+import Editor from './commons/editor'
 
 class App extends React.Component {
 
@@ -16,7 +18,7 @@ class App extends React.Component {
             <div className={styles.back}>
             <Router>
                 <div>
-                    <NavigationBar />
+                    {/* <NavigationBar /> */}
                     <Switch>
 
                         <Route
@@ -31,12 +33,23 @@ class App extends React.Component {
                             render={() => <PersonContainer/>}
                         />
 
+                        <Route
+                            exact
+                            path='/profile'
+                            render={() => <Profile/>}
+                        />
+                        <Route
+                            path='/edit_user/:id'
+                            component={Editor}
+                        />
+
                         {/*Error*/}
                         <Route
                             exact
                             path='/error'
                             render={() => <ErrorPage/>}
                         />
+
 
                         <Route render={() =><ErrorPage/>} />
                     </Switch>

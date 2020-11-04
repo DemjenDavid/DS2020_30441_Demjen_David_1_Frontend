@@ -1,3 +1,4 @@
 export const HOST = {
-    backend_api: 'https://spring-demo-ds2020-demjendavid.herokuapp.com/',
+    backend_api: 'https://ds-2020-demjen-david-1-backend.herokuapp.com/',
+    //backend_api: 'http://localhost:8080'
 };
