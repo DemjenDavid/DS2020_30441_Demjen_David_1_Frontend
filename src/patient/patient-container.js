@@ -16,7 +16,6 @@ import { Redirect, withRouter } from 'react-router-dom';
 import PersonForm from '../person/components/person-form';
 import PersonTable from '../person/components/person-table'
 import * as API_USER from '../person/api/person-api'
-import MedicationTable from '../person/components/medication-table';
 import Cookies from "universal-cookie";
 import { array } from 'prop-types';
 
@@ -28,23 +27,45 @@ class PatientContiner extends React.Component {
         super(props);
         this.state = {
             userId: cookie.get('userId',{ path: '/' }),
+            doctorId: null,
+            caregiverId: null,
             medications:[],
             errorStatus: 0,
             error: null,
             result : {},
+            doctor: {},
+            caregiver: {}
         };
         if(this.state.userId == null)
         {
             this.props.history.push('/'); 
         }
-        API_USER.getMedicalPlan(this.state,(result, status, err)=>{
+       this.makeApiCalls();
+    }
+    async makeApiCalls(){
+        await API_USER.getMedicalPlan(this.state.userId,(result, status, err)=>{
             this.setState({
                 result:result,
+                doctorId:result.doctorId,
+                caregiverId: result.caregiverId,
                 medications: result.medications
-            });  
+            });
+            if(this.state.doctorId != null)
+                API_USER.getEmployeeById(this.state.doctorId,(result, status, err)=>{
+                    this.setState({
+                        doctor:result
+                    });
+                    console.log(result);
+                });
+            if(this.state.caregiverId != null)
+                API_USER.getEmployeeById(this.state.caregiverId,(result, status, err)=>{
+                    this.setState({
+                        caregiver:result
+                    });
+                });
         });
+
     }
-    
     getMeds = () => {
         
         if(this.state.medications.length > 0)
@@ -85,14 +106,14 @@ class PatientContiner extends React.Component {
                 <Row>
                     <h4>
                         Doctor: {(this.state.result.doctorId!=null)?
-                                        this.state.result.doctorId.name : '-'
+                                        this.state.doctor.name : '-'
                                         }
                     </h4>
                 </Row>    
                 <Row>
                     <h4>
                        Caregiver: {(this.state.result.caregiverId!=null)?
-                                        this.state.result.caregiverId.name : '-'
+                                        this.state.caregiver.name : '-'
                                         }
                     </h4>
                 </Row>

@@ -19,11 +19,34 @@ function getPersons(callback) {
 }
 
 function getPersonById(params, callback){
-    let request = new Request(HOST.backend_api + endpoint.user + '/'+params.userId, {
+    let request = new Request(HOST.backend_api + endpoint.user + '/'+params, {
        method: 'GET'
     });
 
     console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+
+function getEmployeeById(param, callback){
+    let request = new Request(HOST.backend_api + endpoint.user + '/'+param, {
+        method: 'GET'
+    });
+
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+function addUser(param,callback){
+    let request = new Request(HOST.backend_api + '/register_user/' , {
+        method: 'POST',
+        headers : {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(param)
+    });
+
+    console.log("URL: " + request.url);
+
     RestApiClient.performRequest(request, callback);
 }
 
@@ -64,7 +87,7 @@ function getMedication(callback) {
 }
 
 function getMedicalPlan(user, callback){
-    let request = new Request(HOST.backend_api + endpoint.patient + '/medplan/' + user.userId , {
+    let request = new Request(HOST.backend_api + endpoint.patient + '/medplan/' + user , {
         method: 'GET',
     });
     console.log(request.url);
@@ -85,18 +108,61 @@ function getTreatment(id, callback){
     console.log(request.url);
     RestApiClient.performRequest(request, callback);
 }
-function updateMedicalPlan(plan,callback){
-    let request = new Request(HOST.backend_api + endpoint.patient + '/medplan/' + plan.patientId , {
+function updateMedicalPlan(body,callback){
+    let request = new Request(HOST.backend_api + endpoint.patient + '/medplan/' + body.id , {
         method: 'PUT',
         headers : {
             'Accept': 'application/json',
             'Content-Type': 'application/json',
         },
-        body: JSON.stringify(plan.request)
+        body: JSON.stringify(body)
     });
     console.log(request.url);
     RestApiClient.performRequest(request, callback);
 }
+
+function deletePatient(id, callback){
+    let request = new Request(HOST.backend_api + '/patient/delete/' + id , {
+        method: 'DELETE',
+    });
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+
+function deleteCaregiver(id, callback){
+    let request = new Request(HOST.backend_api + '/caregiver/delete/' + id , {
+        method: 'DELETE',
+    });
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+
+function editPatient(body,callback){
+    let request = new Request(HOST.backend_api + '/patient/edit/'+body.id, {
+        method: 'PUT',
+        headers : {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body)
+    });
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+function editCaregiver(body,callback){
+    let request = new Request(HOST.backend_api + '/caregiver/edit/'+body.id, {
+        method: 'PUT',
+        headers : {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(body)
+    });
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
+
+
 
 export {
     getPersons,
@@ -108,5 +174,11 @@ export {
     getMedicalPlan,
     getPatientsOfCaregiver,
     getTreatment,
-    updateMedicalPlan
+    updateMedicalPlan,
+    getEmployeeById,
+    deletePatient,
+    deleteCaregiver,
+    editCaregiver,
+    editPatient,
+    addUser
 };

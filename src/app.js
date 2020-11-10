@@ -7,7 +7,10 @@ import PersonContainer from './person/person-container'
 import ErrorPage from './commons/errorhandling/error-page';
 import styles from './commons/styles/project-style.css';
 import Profile from './profile/profile';
-import Editor from './commons/editor'
+import PatientInfo from './caregiver/patient-info'
+import MedicationEdit from "./doctor/medication-edit";
+import CaregiverEdit from "./doctor/caregiver-edit";
+import PatientEdit from "./doctor/patient-edit";
 
 class App extends React.Component {
 
@@ -39,8 +42,21 @@ class App extends React.Component {
                             render={() => <Profile/>}
                         />
                         <Route
-                            path='/edit_user/:id'
-                            component={Editor}
+                            path='/caregiver/:id'
+                            component={CaregiverEdit}
+                        />
+                        <Route
+                            path='/patiente/:id'
+                            component={PatientEdit}
+                        />
+                        <Route
+                            path='/patient/:id'
+                            component={PatientInfo}
+                        />
+
+                        <Route
+                            path='/medication/:id'
+                            component={MedicationEdit}
                         />
 
                         {/*Error*/}

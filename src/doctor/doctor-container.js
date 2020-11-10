@@ -1,7 +1,7 @@
 import React from 'react';
 import APIResponseErrorMessage from "../commons/errorhandling/api-response-error-message";
 import {
-    Button,
+
     Card,
     CardHeader,
     Col,
@@ -11,12 +11,13 @@ import {
     ModalHeader,
     Row
 } from 'reactstrap';
-
-import { Redirect, withRouter } from 'react-router-dom';
+import Button from "reactstrap/es/Button";
+import {Link, Redirect, withRouter} from 'react-router-dom';
 import PersonForm from '../person/components/person-form';
 import PersonTable from '../person/components/person-table'
 import * as API_USER from '../person/api/person-api'
-import MedicationTable from '../person/components/medication-table';
+import MedicationTable from './medication-tab';
+import UserTable from "./user-table";
 
 
 
@@ -140,7 +141,7 @@ class DoctorContainer extends React.Component {
                         </Button>
                     </Col>    
                     <Col style={{textAlign:"center"}}> 
-                        <Button disabled={!this.state.isLoaded} onClick={this.toggleForm} >
+                        <Button disabled={!this.state.isLoaded} tag={Link} to={((this.state.show==='medication')?"/medication/":(this.state.show==='patient')?"/patiente/":"/caregiver/") + 0} >
                             Add
                         </Button>
                     </Col> 
@@ -148,8 +149,8 @@ class DoctorContainer extends React.Component {
                 <br></br>
                 <Row>
                     <Col>
-                        {this.state.show==="patient"&&<PersonTable tableData = {this.state.tableData}/>}
-                        {this.state.show==="caregiver"&&<PersonTable tableData = {this.state.tableData}/>}
+                        {this.state.show==="patient"&&<UserTable tableData = {this.state.tableData} usertype = 'patient'/>}
+                        {this.state.show==="caregiver"&&<UserTable tableData = {this.state.tableData} usertype = 'caregiver'/>}
                         {this.state.show==="medication"&&<MedicationTable tableData = {this.state.tableData}/>}
                         {this.state.errorStatus > 0 && <APIResponseErrorMessage
                                                             errorStatus={this.state.errorStatus}
@@ -158,13 +159,6 @@ class DoctorContainer extends React.Component {
                     </Col>
                 </Row>
             </Container>
-            <Modal isOpen={this.state.selected} toggle={this.toggleForm}
-                       className={this.props.className} size="lg">
-                    <ModalHeader toggle={this.toggleForm}> Add Person: </ModalHeader>
-                    <ModalBody>
-                        <PersonForm reloadHandler={this.reload}/>
-                    </ModalBody>
-            </Modal>
         </div>
         );
     }

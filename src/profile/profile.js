@@ -40,7 +40,7 @@ class Profile extends React.Component {
         {
             this.props.history.push('/'); 
         }
-        API_USERS.getPersonById(this.state,(result, status, err)=>{
+        API_USERS.getPersonById(this.state.userId,(result, status, err)=>{
             this.setState({result:result});  
         });
 

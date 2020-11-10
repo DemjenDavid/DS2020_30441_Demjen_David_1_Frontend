@@ -16,11 +16,11 @@ import { Redirect, withRouter } from 'react-router-dom';
 import PersonForm from '../person/components/person-form';
 import PersonTable from '../person/components/person-table'
 import * as API_USER from '../person/api/person-api'
-import MedicationTable from '../person/components/medication-table';
 import Cookies from "universal-cookie";
 import { array } from 'prop-types';
 import {getTreatment} from "../person/api/person-api";
 import {forEach} from "react-bootstrap/ElementChildren";
+import CaregiverTable from "./caregiver-table";
 
 let cookie = new Cookies();
 
@@ -107,7 +107,7 @@ class CaregiverContainer extends React.Component {
                     Your patients:
                 </h4>
                 </Col>
-                {this.state.patients.length > 0 && <PersonTable tableData = {this.state.patients}/>}
+                {this.state.patients.length > 0 && <CaregiverTable tableData = {this.state.patients}/>}
             </div>
         );
     }

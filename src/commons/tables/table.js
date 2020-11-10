@@ -94,15 +94,15 @@ class Table extends Component {
                             showPagination={true}
                             style={{
                                 height: '600px',
-                                cursor: 'pointer'
+                                //cursor: 'pointer'
                                 
                             }}
-                            getTrProps={(state, rowInfo, column, instance) => ({
-                                onClick: e => (
-                                    (state.columns.length > 3)?
-                                    window.open("/edit_user/"+ rowInfo.original.id):
-                                        window.open("/edit_medication/"+ rowInfo.original.id) )
-                              })}
+                            // getTrProps={(state, rowInfo, column, instance) => ({
+                            //     onClick: e => (
+                            //         (state.columns.length > 3)?
+                            //         window.open("/edit_user/"+ rowInfo.original.id):
+                            //             window.open("/edit_medication/"+ rowInfo.original.id) )
+                            //   })}
                         />
                     </Col>
                 </Row>
