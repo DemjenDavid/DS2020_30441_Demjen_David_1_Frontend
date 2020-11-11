@@ -10,6 +10,7 @@ import Container from "reactstrap/es/Container";
 import Cookies from "universal-cookie";
 import { Redirect, withRouter } from 'react-router-dom';
 import * as MED_API from "./medication-api";
+import {getMedications} from "./medication-api";
 
 class PatientEdit extends React.Component{
 
@@ -22,9 +23,6 @@ class PatientEdit extends React.Component{
         email:'',
         password:'',
         role:'patient',
-    // };
-    // emptyTreatment = {
-    //     id: '',
         medicalPlan:false,
         userCredentialId: '',
         caregiverId: '',
@@ -57,8 +55,10 @@ class PatientEdit extends React.Component{
         MED_API.getMedications((result, status, err) => {
             this.setState({
                 meds:result
+
             })
         });
+        //this.setMedicationAndCaregiver();
     }
 
     componentWillMount() {
@@ -72,8 +72,9 @@ class PatientEdit extends React.Component{
 
     componentDidMount() {
         if(this.props.match.params.id!=0)
-        {this.getPatient(this.props.match.params.id);
-            this.setMedicationAndCaregiver();
+        {
+            this.getPatient(this.props.match.params.id);
+            //this.setMedicationAndCaregiver();
             }
         else this.setState({
             method:"Add"
@@ -81,15 +82,21 @@ class PatientEdit extends React.Component{
     }
     setMedicationAndCaregiver(){
         if(this.state.item.caregiverId!==null)
-            USER_API.getPersonById(this.state.item.caregiverId,(result, status, err) =>{
+            USER_API.getEmployeeById(this.state.item.caregiverId,(result, status, err) =>{
+                console.log(result);
                 this.state.item.caregiver = result.name;
+                this.setState(this.state);
 
         });
         if(this.state.item.medications!=[]){
+            console.log(this.state.item.medications);
+            this.state.item.medication = '';
             this.state.item.medications.forEach(med=>{
                 this.state.item.medication += med.name + ', ';
+                this.setState(this.state);
             });
         }
+
     }
     getPatient(id){
         return USER_API.getPersonById(id, (result, status, err) =>{
@@ -101,7 +108,9 @@ class PatientEdit extends React.Component{
                     this.state.item.medicalRecord = result.medicalRecord;
                     this.state.item.period = result.period;
                     this.state.item.medications = result.medications;
+                    this.setMedicationAndCaregiver();
                 })
+
             }
         })
     }
@@ -176,12 +185,14 @@ class PatientEdit extends React.Component{
             });
 
 
-            let ms = this.state.item.medications.toString().split(", ");
+            let ms = this.state.item.medication.toString().split(", ");
+
             ms.forEach(m=>{
                 this.state.meds.forEach(medicine => {
                     if(m == medicine.name)
                     {
-                        treatment.medications.add(medicine);
+                        console.log(medicine)
+                        treatment.medications.push(medicine);
                     }
                 })
             })
@@ -196,7 +207,7 @@ class PatientEdit extends React.Component{
     render(){
         const {item} = this.state;
         const title = <h2>{this.state.method} Patient</h2>
-        console.log(item)
+
         return (<div>
             <Container>
                 {title}

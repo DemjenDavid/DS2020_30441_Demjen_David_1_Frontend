@@ -113,7 +113,7 @@ class Profile extends React.Component {
                             <h3>Welcome {this.getTitle() +' '+this.state.result.name}</h3>
                             <Row>
                                 <Col>
-                                    Born: {this.state.result.birtDate}
+                                    Born: {this.state.result.birthDate}
                                 </Col>
                                 <Col>
                                     {this.state.result.gender}
