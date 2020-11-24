@@ -11,6 +11,7 @@ import PatientInfo from './caregiver/patient-info'
 import MedicationEdit from "./doctor/medication-edit";
 import CaregiverEdit from "./doctor/caregiver-edit";
 import PatientEdit from "./doctor/patient-edit";
+import Simulator from "./simulator/simulator";
 
 class App extends React.Component {
 
@@ -23,7 +24,11 @@ class App extends React.Component {
                 <div>
                     {/* <NavigationBar /> */}
                     <Switch>
-
+                        <Route
+                            exact
+                            path='/simulator'
+                            render={() => <Simulator/>}
+                        />
                         <Route
                             exact
                             path='/'

@@ -162,7 +162,13 @@ function editCaregiver(body,callback){
     RestApiClient.performRequest(request, callback);
 }
 
-
+function getActivities(id,callback){
+    let request = new Request(HOST.backend_api  + '/activities/' + id , {
+        method: 'GET',
+    });
+    console.log(request.url);
+    RestApiClient.performRequest(request, callback);
+}
 
 export {
     getPersons,
@@ -180,5 +186,6 @@ export {
     deleteCaregiver,
     editCaregiver,
     editPatient,
-    addUser
+    addUser,
+    getActivities
 };

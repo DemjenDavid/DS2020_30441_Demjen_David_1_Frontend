@@ -4,7 +4,10 @@ import * as API_USER from "../person/api/person-api";
 import {Col, Row} from "reactstrap";
 import Cookies from "universal-cookie";
 import Container from "reactstrap/es/Container";
-
+import SockJS from "sockjs-client";
+import Stomp from 'stompjs';
+const ENDPOINT = "https://ds2020-demjen-david-2-consumer.herokuapp.com/gs-guide-websocket";
+let sock;
 let cookie = new Cookies();
 
 class PatientInfo extends React.Component {
@@ -18,7 +21,8 @@ class PatientInfo extends React.Component {
             treatment:{},
             medications:[],
             errorStatus: 0,
-            error: null
+            error: null,
+            activities: [] 
         };
         if(this.state.userId == null)
         {
@@ -45,7 +49,61 @@ class PatientInfo extends React.Component {
                     console.log(result);
                 });
         });
+        API_USER.getActivities(this.props.match.params.id,(result, status, err)=>{
+            this.setState({
+                    activities: result
+                }
+            );
+        });
+        sock = new SockJS(ENDPOINT);
+        // sock.onopen = function() {
+        //     console.log('Connected');
+        // };
+        // sock.onclose = function() {
+        //     console.log('close');
+        // };
+        let stompClient = Stomp.over(sock);
+        stompClient.connect({}, function (frame) {
+            console.log("Connected: "+frame)
+            stompClient.subscribe('/topic/message', function (message) {
+                alert(JSON.parse(message.body).content);
+                console.log(message)
+            });
+        });
+
     }
+
+
+    // componentWillMount(){
+    //     sock = new SockJS(ENDPOINT);
+    //     // sock.on('connect', function (){
+    //     //     console.log("Connected...")
+    //     // });
+    //     // sock.on('event', function(data){
+    //     //     console.log(data)
+    //     // });
+    //     sock.onopen = function() {
+    //         console.log('Connected');
+    //     };
+    //
+    //     // sock.onmessage = function(e) {
+    //     //     console.log('Message: ', e.data);
+    //     //     sock.close();
+    //     // };
+    //
+    //
+    //     sock.onclose = function() {
+    //         console.log('close');
+    //     };
+    //     let stompClient = Stomp.over(sock);
+    //     stompClient.connect({}, function (frame) {
+    //         console.log("Connected: "+frame)
+    //         stompClient.subscribe('/topic/message', function (greeting) {
+    //             console.log(greeting)
+    //         });
+    //     });
+    //
+    // }
 
     getMeds = () => {
 
@@ -120,7 +178,33 @@ class PatientInfo extends React.Component {
             );
         }
     }
+    getActivity(){
+        if(this.state.activities.length > 0)
+        {
+            this.state.activities.reverse();
+            console.log(this.state.activities)
+            
+            return this.state.activities.map(function(act){
+                return(
+                    <Row>
+                        <Col>
+                            {act.activity}
+                        </Col>
+                        <Col>
+                            {act.startDate}
+                        </Col>
+                        <Col>
+                            {act.endDate}
+                        </Col>
+                    </Row>
+                )
+            })
+        }
+        else
+            return('');
 
+
+    }
     render() {
         return (
             <div >
@@ -145,6 +229,34 @@ class PatientInfo extends React.Component {
                         <Row>
                             <Col>
                                 {this.getTreatment()}
+                            </Col>
+
+                        </Row>
+                        <hr></hr>
+                        {
+                            (this.state.activities.length > 0) ?
+                            <div>
+                            <Row>
+                                <h4>
+                                    Activities:
+                                </h4>
+                            </Row>
+                            <Row>
+                                <Col>
+                                    Activity:
+                                </Col>
+                                <Col>
+                                    Start date:
+                                </Col>
+                                <Col>
+                                    End date:
+                                </Col>
+                            </Row>
+                            </div>   : ''
+                        }
+                        <Row>
+                            <Col>
+                                {this.getActivity()}
                             </Col>
 
                         </Row>
