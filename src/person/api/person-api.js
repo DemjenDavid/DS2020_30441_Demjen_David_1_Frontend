@@ -1,6 +1,8 @@
 import {HOST} from '../../commons/hosts';
 import RestApiClient from "../../commons/api/rest-client";
+import Cookies from "universal-cookie";
 
+let cookie = new Cookies();
 
 const endpoint = {
     person: '/person',
@@ -65,7 +67,8 @@ function postPerson(user, callback){
     RestApiClient.performRequest(request, callback);
 }
 function getPatients(callback) {
-    let request = new Request(HOST.backend_api + endpoint.patient + '/patients', {
+    let userId = cookie.get('userId',{ path: '/' });
+    let request = new Request(HOST.backend_api + endpoint.patient + '/patients/'+ userId  , {
         method: 'GET',
     });
     console.log(request.url);
