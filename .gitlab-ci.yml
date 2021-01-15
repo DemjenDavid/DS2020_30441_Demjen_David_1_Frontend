@@ -7,7 +7,9 @@ cache:
     - node_modules/
 
 variables:
-  APP_NAME: react-demo-ds2020
+  APP_NAME: ds2020-demjen-david-1-front
+  CI_DEPLOY_USER: gitlab+deploy-token-330113
+  CI_DEPLOY_PASSWORD: GhKX_hmLqLGR7tKaYCdQ
   CI: ""
 
 build:
@@ -29,6 +31,7 @@ deploy:
   services:
     - docker:dind
   stage: deploy
+  only: production
   script:
     - docker login -u $CI_DEPLOY_USER -p $CI_DEPLOY_PASSWORD $CI_REGISTRY
     - docker pull $CI_REGISTRY_IMAGE:latest
